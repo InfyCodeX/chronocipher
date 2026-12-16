@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070c2b">
+<title>Хронофрагмент · 2028</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 38% 18%,#064e8b65,transparent 52%),radial-gradient(ellipse at 85% 50%,#6224bc5e,transparent 60%),#060a25;color:#effaff;text-align:center;font-family:"Segoe UI",Arial,sans-serif}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none}
+body:before{background-image:linear-gradient(#66acff12 1px,transparent 1px),linear-gradient(90deg,#66acff12 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(black,transparent 100%)}
+body:after{background:radial-gradient(circle,#e1faff 0 .7px,transparent 1.4px) 5px 12px/139px 111px,radial-gradient(circle,#93a1ff 0 1px,transparent 2px) 30px 17px/207px 162px;z-index:-1;opacity:.7}
+main{width:min(100%,760px);padding:clamp(22px,5svh,60px) clamp(10px,4vw,25px);overflow:hidden}
+header{margin:auto;position:relative;padding:16px 0 0;isolation:isolate}
+header:before,header:after{content:"";position:absolute;top:-2%;left:50%;width:clamp(270px,81vw,420px);aspect-ratio:1;transform:translateX(-50%);border-radius:100%;z-index:-1}
+header:before{background:repeating-conic-gradient(#84dcffb8 0 1deg,transparent 1deg 6deg);mask-image:radial-gradient(circle,transparent 66%,black 66.3% 70%,transparent 70.5%),linear-gradient(black,transparent 53%);mask-composite:intersect;animation:rotate 70s linear infinite}
+header:after{top:9%;border:1px solid #6feaff80;box-shadow:inset 0 0 14px #249eff88,0 0 15px #0295ff77;mask-image:linear-gradient(black,transparent 44%)}
+@keyframes rotate{to{transform:translateX(-50%) rotate(360deg)}}
+h1{font-size:clamp(12px,3.55vw,19px);font-weight:800;letter-spacing:.21em;margin:clamp(18px,4vw,25px) 0 0;text-indent:.21em;color:#a6f2ff}
+strong{font:900 clamp(60px,19vw,108px)/1.07 Arial,sans-serif;letter-spacing:-.05em;display:block;transform:skewX(-7deg);color:transparent;background:linear-gradient(#fff 25%,#d1f6ff 50%,#8bcaff 52%,#efffff 95%);background-clip:text;filter:drop-shadow(0 3px #353bbb) drop-shadow(0 0 16px #299aff94)}
+.track{display:flex;justify-content:center;gap:8px;margin:12px auto clamp(35px,8vw,52px)}
+i{display:block;width:17px;height:4px;transform:skewX(-25deg);background:#465788}
+i:nth-child(4){background:#71ffff;box-shadow:0 0 9px #31e4ff}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3.8vw,28px)}
+figure{--neon:#55edff;--glow:#0288ff;position:relative;border-radius:clamp(17px,5vw,32px);border:2px solid var(--neon);box-shadow:0 0 13px color-mix(in srgb,var(--glow) 65%,transparent),inset 0 0 27px var(--glow);margin:0;display:grid;place-items:center;aspect-ratio: .86;background:radial-gradient(ellipse at center,#fbfdff,#dff5ff 48%,#84befa 87%,#0a1e5d)}
+.n2{--neon:#dfbaff;--glow:#8742ff;background:radial-gradient(ellipse at center,#fff,#eee5ff 48%,#b498fe 87%,#300a5d)}
+figcaption{position:absolute;top:0;left:50%;transform:translate(-50%,-46%);font:800 clamp(25px,7vw,42px)/1 Arial;display:grid;place-items:center;width:30%;aspect-ratio:1.13;border-radius:30%;border:2px solid var(--neon);background:linear-gradient(150deg,#273e82,#090d2c 80%);box-shadow:inset 0 0 10px var(--glow),0 3px 6px #08133c66;color:white;z-index:1}
+figure img{width:93%;height:84%;margin-top:10%;object-fit:contain;filter:drop-shadow(0 5px 4px #12144239)}
+figure span{font-size:clamp(14px,4vw,20px);color:#15204a;font-weight:700}
+p{font-size:clamp(17px,4.7vw,25px);line-height:1.38;text-wrap:balance;font-weight:600;max-width:29em;margin:clamp(20px,5.6vw,33px) auto}
+p b:first-child{color:#7dfaff}p b:last-child{color:#e1bfff}
+details{margin:0 auto;width:fit-content;max-width:32em}
+summary{display:flex;align-items:center;justify-content:center;gap:10px;list-style:none;padding:12px 24px;min-height:48px;width:max-content;margin:auto;font-size:clamp(16px,4vw,21px);font-weight:700;background:linear-gradient(#233878,#0e1949);border:1px solid #769fff;border-radius:14px;cursor:pointer;box-shadow:0 3px 0 #020516,inset 0 0 10px #224bc1}
+summary::-webkit-details-marker{display:none}
+summary svg{width:1.35em;color:#80faff;filter:drop-shadow(0 0 5px #69eaff)}
+summary:after{content:"";width:.38em;height:.38em;border:solid #a6cfff;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+details[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+details div{margin-top:18px;background:#111b43;border-left:3px solid #75f3ff;text-align:left;padding:14px 16px;border-radius:7px;line-height:1.45;font-size:clamp(16px,4vw,21px)}
+footer{color:#b4c7ee;margin-top:clamp(21px,5.5vw,37px);font-size:clamp(15px,4vw,19px);display:flex;align-items:center;gap:12px;justify-content:center}
+footer:before,footer:after{content:"";width:12%;height:1px;background:linear-gradient(to right,transparent,#6f9aff)}
+footer:after{transform:rotate(180deg)}
+@media(orientation:landscape) and (max-height:540px){main{max-width:550px;padding-top:10px}header{padding-top:0}header:before,header:after{display:none}h1{margin-top:0;font-size:14px}strong{font-size:48px}.track{margin:4px auto 28px}section{width:min(100%,105svh);margin:auto}p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){header:before{animation:none}}
+</style></head>
+<body><main>
+<header><h1>ХРОНОФРАГМЕНТ <strong>2028</strong></h1><div aria-hidden="true" class="track"><i></i><i></i><i></i><i></i><i></i></div></header>
+<section><figure class="n2"><figcaption>2</figcaption><img src="./f28-a.webp" alt="Арбуз" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Попроси картинку у ведущего</span></figure><figure class="n1"><figcaption>1</figcaption><img src="./f28-b.webp" alt="Зонт" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>Попроси картинку у ведущего</span></figure></section>
+<p>Сначала назови картинку <b>1</b>, потом картинку <b>2</b>. Запиши первые буквы в строку своего года.</p>
+<details><summary><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9ZM10 20h4M11 23h2M12 17v-6l-2-2m2 2 2-2"/></svg>Подсказка</summary><div>Начни справа. Что раскрывают под дождём? Что зелёное снаружи и красное внутри?</div></details>
+<footer>Вернись к команде</footer>
+</main></body></html>
