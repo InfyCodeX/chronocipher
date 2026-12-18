@@ -361,10 +361,11 @@ const now=()=>(pausedAt??performance.now())-pausedTime;
 const answer='ПРОМДИЗАЙН', board=[], sectors=[], letters=Array(10).fill('');
 let phase='ready', startTime=0, deadline=0, entered=0, index=-1, session=0, speech, lastAudio=0, progress=0, endAt=Infinity, lock;
 const gameSeconds=480,introSeconds=24.8;
+const introVoice=new Audio('./intro.mp3'),finalVoice=new Audio('./success.mp3');
 const music=new Audio('./background.mp3'),victory=new Audio('./victory.mp3'),timeout=new Audio('./timeout.mp3');
 const effects=[music,victory,timeout];
 let nextVoice=Infinity;
-for(const a of effects)a.preload='auto';
+for(const a of [introVoice,finalVoice,...effects])a.preload='auto';
 const duration=a=>Number.isFinite(a.duration)?a.duration:0;
 const musicLength=()=>duration(music)||645.068821;
 const cue=()=>Math.max(0,musicLength()-gameSeconds-introSeconds);
@@ -439,7 +440,11 @@ async function wake(){
 }
 function silence(){
  body.classList.remove('talking');$('fallback').hidden=true;
- if(speech){const old=speech;speech=null;old.pause();old.removeAttribute('src');old.load()}
+ if(!speech)return;
+ const old=speech;speech=null;
+ old.onplaying=old.onwaiting=old.onpause=old.onended=old.onerror=null;
+ old.pause();
+ if(old.readyState)old.currentTime=0;
 }
 function failed(){
  silence();$('fallback').hidden=false;
@@ -448,14 +453,16 @@ function failed(){
 function voice(){
  if(!(phase==='intro'||final()))return;
  silence();endAt=Infinity;
- const a=speech=new Audio(),id=session,first=phase==='intro';
+ const id=session,first=phase==='intro';
+ const a=speech=first?introVoice:finalVoice;
+ if(a.error)a.load();
  const valid=()=>id===session&&a===speech&&(first?phase==='intro':final());
- const on=(event,fn)=>a.addEventListener(event,()=>{if(valid())fn()});
+ const on=(event,fn)=>{a['on'+event]=()=>{if(valid())fn()}};
  progress=0;lastAudio=now();
  on('playing',()=>{lastAudio=now();body.classList.add('talking')});
- for(const e of ['waiting','pause','ended','error'])on(e,()=>{if(pausedAt===null)body.classList.remove('talking')});
+ for(const e of ['waiting','pause'])on(e,()=>{if(pausedAt===null)body.classList.remove('talking')});
  on('ended',()=>{if(first)begin();else{silence();endAt=now()+1200}});
- on('error',failed);a.src=first?'./intro.mp3':'./success.mp3';
+ on('error',failed);
  playMedia(a);
 }
 function launch(){
